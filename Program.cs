@@ -7,41 +7,34 @@ namespace ExerciciFucions
     {
         public static void Main()
         {
-            const string MsgMenu =
-                "Conversion\n1: Celsius a Fahrenheit\n2: Fahrenheit a Celsius\n3: Celsius a Kelvin\n0: Salir";
-            const string MsgInputNumber = "Enter your number: ";
+            const string MsgInputMin = "Enter the minutes: ";
+            const string MsgInputHour = "Enter the hour: ";
+
             const string MsgErrorInput = "Error: Incorrect format";
-            const string MsgOptionError = "Enter the correct option";
-            const string MsgBye = "Bye";
+            const string MsgErrorRang= "The time entered does not meet the correct format";
+            float pay = 0;
+            int min = 0;
+            int hour = 0;
+
 
             try
             {
-                int option;
+                Console.WriteLine(MsgInputHour);
+                hour = Convert.ToInt32(Console.ReadLine());
 
-                do
+                Console.WriteLine(MsgInputMin);
+                min = Convert.ToInt32(Console.ReadLine());
+
+                if (hour >= 0 && min >= 0 && min <= 59)
                 {
-                    Console.WriteLine(MsgMenu);
-                    option = Convert.ToInt32(Console.ReadLine());
+                    pay = CalcTime(min, hour);
 
-                    if (option < 0 || option > 3)
-                    {
-                        Console.WriteLine(MsgOptionError);
-
-                    }
-                    else if (option == 0)
-                    {
-                        Console.WriteLine(MsgBye);
-                    }
-                    else
-                    { 
-                    Console.WriteLine(MsgInputNumber);
-                    float userNum = Convert.ToSingle(Console.ReadLine());
-
-                    float result = CalcTemperature(option, userNum);
-                    Console.WriteLine($"Conversion is: {result}\n");
-                    }
-
-                } while (option != 0);
+                    Console.WriteLine(pay);
+                }
+                else 
+                {
+                    Console.WriteLine(MsgErrorRang);
+                }
             }
             catch (FormatException)
             {
@@ -49,24 +42,40 @@ namespace ExerciciFucions
             }
         }
 
-        public static float CalcTemperature(int option, float userNum)
+        public static float CalcTime(int min, int hour)
         {
             float result = 0;
-            switch (option)
+
+            if (hour <= 1 && min < 59)
             {
-                case 1:
-                    result = (userNum * 9f / 5f) + 32;
-                    return result;
+                if (hour == 0 || min <= 60)
+                {
+                    result = (float)min * 0.059f;
+                }
+                else
+                {
+                    result = 3.50f;
 
-                case 2:
-                    result = (userNum - 32) * 5f / 9F;
-                    return result;
-
-                case 3:
-                    result = userNum + 273.15f;
-                    return result;
+                }
             }
-            return 0;
+            else if (hour >= 2 && min <= 60 )
+            {
+                if (hour <= 5 && min <= 59  )
+                {
+                    hour = hour * 60;
+                    result = ((float)hour + (float)min) * 0.033f;
+                }
+                else
+                {
+                    hour = hour * 60;
+                    result = ((float)hour + (float)min) * 0.016f;
+
+                }
+
+
+            }
+        
+                return result;
         }
     
     }
