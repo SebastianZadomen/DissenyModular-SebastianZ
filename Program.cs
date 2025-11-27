@@ -1,41 +1,73 @@
 ﻿using System;
+using System.Diagnostics.Metrics;
 using System.Text;
 namespace ExerciciFucions
 {
     public class Exercicis
     {
-       public static void Main()
+        public static void Main()
         {
-            const string MsgRangMin = "Enter your minimum number from the range: ";
-            const string MsgRangMax = "Enter your maximum number from the range: ";
+            const string MsgMenu =
+                "Conversion\n1: Celsius a Fahrenheit\n2: Fahrenheit a Celsius\n3: Celsius a Kelvin\n0: Salir";
             const string MsgInputNumber = "Enter your number: ";
-            const string MsgErrorInput = "Error: Incorrect format ";
-            const string MsgResult = "Number within the range:";
+            const string MsgErrorInput = "Error: Incorrect format";
+            const string MsgOptionError = "Enter the correct option";
+            const string MsgBye = "Bye";
 
-            int rangMax = 0;
-            int rangMin = 0;
-            int userNum = 0;
-            bool checkRange; 
             try
             {
-                Console.WriteLine(MsgRangMin);
-                rangMin = Convert.ToInt32(Console.ReadLine());
-                Console.WriteLine(MsgRangMax);
-                rangMax = Convert.ToInt32(Console.ReadLine());
-                Console.WriteLine(MsgInputNumber);
-                userNum = Convert.ToInt32(Console.ReadLine());
+                int option;
 
+                do
+                {
+                    Console.WriteLine(MsgMenu);
+                    option = Convert.ToInt32(Console.ReadLine());
 
-                checkRange = CheckNumberNatural(rangMin, rangMax, userNum);
+                    if (option < 0 || option > 3)
+                    {
+                        Console.WriteLine(MsgOptionError);
 
-                Console.WriteLine(MsgResult + checkRange );
+                    }
+                    else if (option == 0)
+                    {
+                        Console.WriteLine(MsgBye);
+                    }
+                    else
+                    { 
+                    Console.WriteLine(MsgInputNumber);
+                    float userNum = Convert.ToSingle(Console.ReadLine());
+
+                    float result = CalcTemperature(option, userNum);
+                    Console.WriteLine($"Conversion is: {result}\n");
+                    }
+
+                } while (option != 0);
             }
             catch (FormatException)
             {
-                Console.WriteLine("Error: Incorrect format ");
+                Console.WriteLine(MsgErrorInput);
             }
         }
-        public static bool CheckNumberNatural(int rangMin, int rangMax, int userNum) => userNum >= rangMin && userNum <= rangMax ? true : false;
 
+        public static float CalcTemperature(int option, float userNum)
+        {
+            float result = 0;
+            switch (option)
+            {
+                case 1:
+                    result = (userNum * 9f / 5f) + 32;
+                    return result;
+
+                case 2:
+                    result = (userNum - 32) * 5f / 9F;
+                    return result;
+
+                case 3:
+                    result = userNum + 273.15f;
+                    return result;
+            }
+            return 0;
+        }
+    
     }
 }
