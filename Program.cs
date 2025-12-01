@@ -7,76 +7,99 @@ namespace ExerciciFucions
     {
         public static void Main()
         {
-            const string MsgInputMin = "Enter the minutes: ";
-            const string MsgInputHour = "Enter the hour: ";
+            const string MsgInput = "Enter the numbers : ";
 
             const string MsgErrorInput = "Error: Incorrect format";
-            const string MsgErrorRang= "The time entered does not meet the correct format";
-            float pay = 0;
-            int min = 0;
-            int hour = 0;
+            const string MsgOkEven = "result of even positions: {0} ";
+            const string MsgOkOdd = "result of odd positions: {0} ";
+            const string MsgNumMaxMin = "higher number: {0}, lower number {1}";
 
-
-            try
+            string userNum = "";
+            char[] numSeq = new char[userNum.Length];
+            int[] userSeqConvert;
+            int numMax = 0;
+            int numMin = 0;
+            int resultEven = 0;
+            int resultOdd = 0;
+            bool isValid = true;
+            do
             {
-                Console.WriteLine(MsgInputHour);
-                hour = Convert.ToInt32(Console.ReadLine());
-
-                Console.WriteLine(MsgInputMin);
-                min = Convert.ToInt32(Console.ReadLine());
-
-                if (hour >= 0 && min >= 0 && min <= 59)
+                try
                 {
-                    pay = CalcTime(min, hour);
 
-                    Console.WriteLine(pay);
+                    Console.WriteLine(MsgInput);
+                    userNum = Console.ReadLine();
+
+                    userSeqConvert = new int[userNum.Length];
+                    numSeq = userNum.ToCharArray();
+
+                    for (int i = 0; i < numSeq.Length; i++)
+                    {
+                        userSeqConvert[i] = Convert.ToInt32(numSeq[i].ToString());
+                    }
+
+                    OperationsNumbers(userSeqConvert, out resultEven, out resultOdd);
+                    Console.WriteLine(MsgOkEven, resultEven);
+                    Console.WriteLine(MsgOkOdd, resultOdd);
+                    numMax = ShowNumberMax(userSeqConvert);
+                    numMin = ShowNumberMin(userSeqConvert);
+                    Console.WriteLine(MsgNumMaxMin, numMax, numMin);
+                    isValid = false;
                 }
-                else 
+                catch (FormatException)
                 {
-                    Console.WriteLine(MsgErrorRang);
+                    Console.WriteLine(MsgErrorInput);
+                    isValid = true;
                 }
-            }
-            catch (FormatException)
-            {
-                Console.WriteLine(MsgErrorInput);
-            }
+            } while (isValid);
         }
 
-        public static float CalcTime(int min, int hour)
-        {
-            float result = 0;
-
-            if (hour <= 1 && min < 59)
+  
+            public static void OperationsNumbers(int[] userSeqConvert, out int resultEven, out int resultOdd)
             {
-                if (hour == 0 || min <= 60)
-                {
-                    result = (float)min * 0.059f;
-                }
-                else
-                {
-                    result = 3.50f;
+                resultEven = 0;
+                resultOdd = 1;
+                int position = 0; 
 
-                }
-            }
-            else if (hour >= 2 && min <= 60 )
-            {
-                if (hour <= 5 && min <= 59  )
+                for (int i = 0; i < userSeqConvert.Length; i++)
                 {
-                    hour = hour * 60;
-                    result = ((float)hour + (float)min) * 0.033f;
+                    position = i + 1;
+
+                    if (position % 2 == 0)  
+                    {
+                        resultEven += userSeqConvert[i];
+                    }
+                    else                   
+                    {
+                        resultOdd *= userSeqConvert[i];
+                    }
                 }
-                else
-                {
-                    hour = hour * 60;
-                    result = ((float)hour + (float)min) * 0.016f;
-
-                }
-
-
             }
         
-                return result;
+        public static int ShowNumberMax(int[] chainUser)
+        {
+            int numMax = 0;
+            for (int i = 0; i < chainUser.Length - 1; i++)
+            {
+                if (numMax < chainUser[i])
+                {
+                    numMax = chainUser[i];
+                }
+            }
+            return numMax;
         }
-    
+        public static int ShowNumberMin(int[] chainUser)
+        {
+            int numMin = chainUser[0];
+            for (int i = 0; i < chainUser.Length; i++)
+            {
+                if (numMin > chainUser[i])
+                {
+                    numMin = chainUser[i];
+                }
+            }
+            return numMin;
+        }
+
     }
 }
