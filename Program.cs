@@ -7,44 +7,33 @@ namespace ExerciciFucions
     {
         public static void Main()
         {
-            const string MsgInput = "Enter the numbers : ";
+            const string MsgInput = "Enter the number: ";
 
             const string MsgErrorInput = "Error: Incorrect format";
-            const string MsgOkEven = "result of even positions: {0} ";
-            const string MsgOkOdd = "result of odd positions: {0} ";
-            const string MsgNumMaxMin = "higher number: {0}, lower number {1}";
+            const string MsgNumPrime = "Your number is prime";
 
-            string userNum = "";
-            char[] numSeq = new char[userNum.Length];
-            int[] userSeqConvert;
-            int numMax = 0;
-            int numMin = 0;
-            int resultEven = 0;
-            int resultOdd = 0;
+            int userNum = 0;
+            string resultDescom = "";
             bool isValid = true;
+            bool checkPrime;
             do
             {
                 try
                 {
 
                     Console.WriteLine(MsgInput);
-                    userNum = Console.ReadLine();
-
-                    userSeqConvert = new int[userNum.Length];
-                    numSeq = userNum.ToCharArray();
-
-                    for (int i = 0; i < numSeq.Length; i++)
+                    userNum = Convert.ToInt32(Console.ReadLine());
+                    checkPrime = CheckNumPrim(userNum);
+                    if (checkPrime)
                     {
-                        userSeqConvert[i] = Convert.ToInt32(numSeq[i].ToString());
+                        DescomposicionFactorial(userNum);
                     }
+                    else
+                    {
+                        Console.WriteLine(MsgNumPrime);
+                    }
+                        isValid = false;
 
-                    OperationsNumbers(userSeqConvert, out resultEven, out resultOdd);
-                    Console.WriteLine(MsgOkEven, resultEven);
-                    Console.WriteLine(MsgOkOdd, resultOdd);
-                    numMax = ShowNumberMax(userSeqConvert);
-                    numMin = ShowNumberMin(userSeqConvert);
-                    Console.WriteLine(MsgNumMaxMin, numMax, numMin);
-                    isValid = false;
                 }
                 catch (FormatException)
                 {
@@ -53,52 +42,50 @@ namespace ExerciciFucions
                 }
             } while (isValid);
         }
+        public static void DescomposicionFactorial(int userNum)
+        {
+            int factorial = 0;
+            int numPrim = 0;
+            string result = "";
 
-  
-            public static void OperationsNumbers(int[] userSeqConvert, out int resultEven, out int resultOdd)
-            {
-                resultEven = 0;
-                resultOdd = 1;
-                int position = 0; 
-
-                for (int i = 0; i < userSeqConvert.Length; i++)
-                {
-                    position = i + 1;
-
-                    if (position % 2 == 0)  
+            for (int i = 2; i <= userNum ; i++)
+            {  
+                    if (userNum % i == 0)
                     {
-                        resultEven += userSeqConvert[i];
+                        for (int j = 1; userNum % i == 0; j++)
+                        {
+                            factorial++;
+                            userNum /= i;
+                        }
+
+                        result = result + i.ToString() + '^' + factorial + " ";
+                        factorial = 0;
+                        numPrim++;
+
                     }
-                    else                   
-                    {
-                        resultOdd *= userSeqConvert[i];
-                    }
-                }
             }
         
-        public static int ShowNumberMax(int[] chainUser)
-        {
-            int numMax = 0;
-            for (int i = 0; i < chainUser.Length - 1; i++)
-            {
-                if (numMax < chainUser[i])
-                {
-                    numMax = chainUser[i];
-                }
-            }
-            return numMax;
+                Console.WriteLine(result);
+            
         }
-        public static int ShowNumberMin(int[] chainUser)
+        public static bool CheckNumPrim(int userNum)
         {
-            int numMin = chainUser[0];
-            for (int i = 0; i < chainUser.Length; i++)
+            int count = 0 ;
+            for (int i = 1; i <= userNum; i++)
             {
-                if (numMin > chainUser[i])
+                if (userNum % i == 0)
                 {
-                    numMin = chainUser[i];
+                    count++;
                 }
             }
-            return numMin;
+            if (count > 2)
+            {
+                return true;
+            }
+            else 
+            {
+                return false;
+            }
         }
 
     }
